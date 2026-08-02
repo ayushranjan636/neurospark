@@ -103,21 +103,6 @@ function SiteLayout({ children }) {
         aria-hidden="true"
       />
       <aside className={`mobile-sidebar ${mobileNavOpen ? 'open' : ''}`} aria-label="Mobile menu">
-        <div className="sidebar-header">
-          <Link className="brand" to="/" onClick={() => setMobileNavOpen(false)}>
-            <img src="/NSH_logo.png" alt="NeuroSpark" className="brand-logo" />
-            <span className="brand-name">NeuroSpark</span>
-          </Link>
-          <button
-            type="button"
-            className="sidebar-close-btn"
-            onClick={() => setMobileNavOpen(false)}
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
-        </div>
-
         <nav className="mobile-nav-links">
           <NavLink to="/" end onClick={() => setMobileNavOpen(false)}>
             <span className="nav-num">01</span>
@@ -136,21 +121,6 @@ function SiteLayout({ children }) {
             <span>{site.nav.contact}</span>
           </NavLink>
         </nav>
-
-        <div className="sidebar-footer">
-          <Link className="btn-primary full-width" to="/contact" onClick={() => setMobileNavOpen(false)}>
-            {site.common.bookConsultation}
-            <span className="cta-arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          <div className="sidebar-contacts">
-            <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`}>📞 {site.contact.phone}</a>
-            <a href="https://wa.me/919931552944" target="_blank" rel="noreferrer">
-              💬 WhatsApp Enquiry
-            </a>
-          </div>
-        </div>
       </aside>
 
       {children}
