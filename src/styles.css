@@ -2189,3 +2189,54 @@ main,
     height: 42px;
   }
 }
+
+@media (max-width: 480px) {
+  .footer-giant {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+
+  .footer-kicker {
+    margin-bottom: 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  .footer-wordmark {
+    font-size: clamp(1.8rem, 10vw, 2.6rem);
+    line-height: 0.96;
+  }
+
+  .footer-sub {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .footer-top {
+    gap: 18px;
+    padding-bottom: 20px;
+  }
+
+  .footer-brand-block h3 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .footer-brand-row {
+    gap: 10px;
+  }
+
+  .footer-brand-row p {
+    font-size: 0.9rem;
+  }
+
+  .footer-contact-lines a,
+  .footer-links a {
+    font-size: 0.92rem;
+  }
+
+  .footer-bottom p {
+    font-size: 0.85rem;
+  }
+}
