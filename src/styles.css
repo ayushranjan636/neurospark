@@ -27,6 +27,7 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 html.lenis,
@@ -74,6 +75,7 @@ body {
   min-height: 100vh;
   line-height: 1.7;
   letter-spacing: 0.01em;
+  overflow-x: clip;
 }
 
 a {
@@ -870,6 +872,7 @@ main,
   z-index: 1;
   overflow: hidden;
   width: 100%;
+  max-width: 100%;
 }
 
 .hero-marquee {
