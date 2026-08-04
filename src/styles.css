@@ -2249,3 +2249,180 @@ main,
     font-size: 0.85rem;
   }
 }
+
+/* Popup Form */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 45, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.popup-content {
+  background: var(--bg-white);
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 24px 50px rgba(15, 28, 45, 0.2);
+  animation: scaleIn 0.3s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 4px 8px;
+}
+
+.popup-close:hover {
+  color: var(--orange);
+}
+
+.popup-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.popup-header h2 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.popup-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Social Sidebar */
+.social-sidebar {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-white);
+  padding: 14px 10px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(23, 50, 79, 0.15);
+  border: 1px solid rgba(23, 50, 79, 0.05);
+}
+
+.social-sidebar a {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.social-sidebar a:hover {
+  color: var(--orange);
+  background: var(--orange-soft);
+  transform: scale(1.1);
+}
+
+@media (max-width: 720px) {
+  .social-sidebar {
+    right: 8px;
+    padding: 12px 8px;
+    gap: 8px;
+  }
+  .social-sidebar a {
+    width: 28px;
+    height: 28px;
+  }
+  .social-sidebar svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Floating Enquiry Button */
+.floating-enquiry-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 850;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--orange), #ff8f3d);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 25px rgba(244, 121, 32, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: floatBounce 2.5s infinite ease-in-out;
+}
+
+.floating-enquiry-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 14px 32px rgba(244, 121, 32, 0.45);
+  animation: none;
+}
+
+.floating-enquiry-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 720px) {
+  .floating-enquiry-btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+}

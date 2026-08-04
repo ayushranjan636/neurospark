@@ -117,6 +117,36 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="section-pad team-section" id="team">
+        <div className="section-shell">
+          <div className="section-center">
+            <p className="section-kicker">{site.about.teamEyebrow}</p>
+            <h2>{site.about.teamHeading}</h2>
+          </div>
+
+          <div className="team-grid">
+            {site.about.team.map((member) => (
+              <article key={member.name} className="team-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', borderLeft: 'none' }}>
+                {member.image ? (
+                  <div className="team-photo-container" style={{ width: '100%', aspectRatio: '1/1', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem', border: '4px solid var(--color-bg)' }}>
+                    <img src={member.image} alt={member.name} style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'top center' }} />
+                  </div>
+                ) : (
+                  <div className="team-avatar" aria-hidden="true">
+                    {member.initials}
+                  </div>
+                )}
+                <div className="team-copy" style={{ textAlign: 'center', width: '100%' }}>
+                  <h3 style={{ fontSize: '1.75rem', marginBottom: '0.25rem' }}>{member.name}</h3>
+                  <p className="team-role" style={{ color: 'var(--color-orange)', fontWeight: '600', marginBottom: '1rem', fontSize: '1.1rem' }}>{member.role}</p>
+                  <p style={{ lineHeight: '1.6', fontSize: '1rem' }}>{member.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="faq-section section-pad tight">
         <div className="section-shell faq-narrow">
           <div className="section-center">

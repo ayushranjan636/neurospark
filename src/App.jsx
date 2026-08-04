@@ -9,6 +9,8 @@ import CoursePage from './pages/CoursePage';
 import CoursesPage from './pages/CoursesPage';
 import HomePage from './pages/HomePage';
 import NewsletterForm from './components/NewsletterForm';
+import PopupForm from './components/PopupForm';
+import SocialSidebar from './components/SocialSidebar';
 import { site } from './content';
 
 function App() {
@@ -59,6 +61,8 @@ function App() {
 
   return (
     <SiteLayout>
+      <PopupForm />
+      <SocialSidebar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/courses" element={<CoursesPage />} />
