@@ -10,8 +10,8 @@ function EnquiryForm({ defaultProgram = '', compact = false }) {
     const form = event.currentTarget;
     const formData = new FormData(form);
     
-    // IMPORTANT: Replace this URL with your actual Google Apps Script Web App URL
-    const scriptUrl = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+    // Google Apps Script Web App URL
+    const scriptUrl = 'https://script.google.com/macros/s/AKfycbzLKg024h4d9CpDVeEbDAS_1P0Pk_-yyybbdRk5Omm-aRIot00Xor5fCHXJDvEpVpgrnQ/exec';
     
     formData.append('type', 'enquiry');
     setStatus('loading');
