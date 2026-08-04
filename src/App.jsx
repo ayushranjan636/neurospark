@@ -8,6 +8,7 @@ import ContactPage from './pages/ContactPage';
 import CoursePage from './pages/CoursePage';
 import CoursesPage from './pages/CoursesPage';
 import HomePage from './pages/HomePage';
+import NewsletterForm from './components/NewsletterForm';
 import { site } from './content';
 
 function App() {
@@ -91,6 +92,9 @@ function App() {
               <a href="tel:+919523379924">+91 95233 79924</a>
               <a href="mailto:hello@neurospark.in">hello@neurospark.in</a>
             </div>
+            
+            <NewsletterForm />
+
             <div className="footer-social-links" style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
               <a href="https://www.instagram.com/neurospark_hub/" target="_blank" rel="noreferrer" aria-label="Instagram" style={{ color: 'inherit' }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">

@@ -7,19 +7,29 @@ function EnquiryForm({ defaultProgram = '', compact = false }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const message = [
-      `Name: ${formData.get('name') || ''}`,
-      `Email: ${formData.get('email') || ''}`,
-      `Phone: ${formData.get('phone') || ''}`,
-      `City: ${formData.get('city') || ''}`,
-      `Program: ${formData.get('program') || ''}`,
-      `Message: ${formData.get('message') || ''}`,
-    ].join('\n');
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    
+    // IMPORTANT: Replace this URL with your actual Google Apps Script Web App URL
+    const scriptUrl = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+    
+    formData.append('type', 'enquiry');
+    setStatus('loading');
 
-    const mailtoUrl = `mailto:hello@neurospark.in?subject=${encodeURIComponent('New Course Enquiry')}&body=${encodeURIComponent(message)}`;
-    setStatus('sent');
-    window.location.href = mailtoUrl;
+    // Make the request to Google Apps Script
+    fetch(scriptUrl, {
+      method: 'POST',
+      body: formData,
+      mode: 'no-cors'
+    })
+      .then(() => {
+        setStatus('sent');
+        form.reset();
+      })
+      .catch((error) => {
+        console.error('Error submitting form', error);
+        setStatus('error');
+      });
   };
 
   return (
@@ -63,19 +73,24 @@ function EnquiryForm({ defaultProgram = '', compact = false }) {
       )}
 
       <div className="form-actions full-width">
-        <button className="btn-primary" type="submit">
-          {copy.submitEnquiry}
+        <button className="btn-primary" type="submit" disabled={status === 'loading'}>
+          {status === 'loading' ? 'Submitting...' : copy.submitEnquiry}
           <span className="cta-arrow" aria-hidden="true">
             →
           </span>
         </button>
       </div>
-      <p className="form-note full-width">This site collects enquiries only — no online payments. Your message opens in Email.</p>
-      {status === 'sent' ? (
+      <p className="form-note full-width">Your enquiry will be securely submitted to our team.</p>
+      {status === 'sent' && (
         <p className="form-success full-width">
-          {site.contact.successTitle}: {site.contact.successBody}
+          Enquiry submitted successfully! We will contact you soon.
         </p>
-      ) : null}
+      )}
+      {status === 'error' && (
+        <p className="form-error full-width" style={{ color: 'red' }}>
+          Something went wrong. Please try again.
+        </p>
+      )}
     </form>
   );
 }
