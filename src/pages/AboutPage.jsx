@@ -53,14 +53,20 @@ function AboutPage() {
 
           <div className="team-grid">
             {about.team.map((member, index) => (
-              <article key={member.name} className={`team-card ${index % 2 === 0 ? 'orange-edge' : 'blue-edge'}`}>
-                <div className="team-avatar" aria-hidden="true">
-                  {member.initials}
-                </div>
-                <div className="team-copy">
-                  <h3>{member.name}</h3>
-                  <p className="team-role">{member.role}</p>
-                  <p>{member.bio}</p>
+              <article key={member.name} className="team-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', borderLeft: 'none' }}>
+                {member.image ? (
+                  <div className="team-photo-container" style={{ width: '100%', aspectRatio: '1/1', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem', border: '4px solid var(--color-bg)' }}>
+                    <img src={member.image} alt={member.name} style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'top center' }} />
+                  </div>
+                ) : (
+                  <div className="team-avatar" aria-hidden="true">
+                    {member.initials}
+                  </div>
+                )}
+                <div className="team-copy" style={{ textAlign: 'center', width: '100%' }}>
+                  <h3 style={{ fontSize: '1.75rem', marginBottom: '0.25rem' }}>{member.name}</h3>
+                  <p className="team-role" style={{ color: 'var(--color-orange)', fontWeight: '600', marginBottom: '1rem', fontSize: '1.1rem' }}>{member.role}</p>
+                  <p style={{ lineHeight: '1.6', fontSize: '1rem' }}>{member.bio}</p>
                 </div>
               </article>
             ))}

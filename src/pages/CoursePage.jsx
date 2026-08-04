@@ -12,7 +12,7 @@ function CoursePage() {
     return <Navigate to="/courses" replace />;
   }
 
-  const isMPower = course.slug === 'm-power';
+  const isMPower = course.slug === 'powerxb';
 
   return (
     <main className="page-main course-page">
@@ -101,45 +101,58 @@ function CoursePage() {
               </div>
             ) : null}
 
-            <div className="course-block single-pricing-block">
-              <h2>Course Pricing</h2>
+            <div className="course-block">
+              <h2>Course Pricing & Tiers</h2>
               <p className="soft-note">
                 Simple, transparent pricing with no hidden charges. Send an enquiry to proceed — no online payments collected on this site.
               </p>
               
-              <div className="single-price-card">
-                <div className="price-card-header">
-                  <div>
-                    <span className="badge-pill mini-pill">Launch Special Offer</span>
-                    <h3 className="single-price-title">{course.name} Complete Access</h3>
+              <div className="tiers-grid" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '1.5rem' }}>
+                {course.tiers.map((tier, index) => (
+                  <div key={index} className="single-price-card">
+                    <div className="price-card-header" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.5rem' }}>
+                      <h3 className="single-price-title">{tier.name}</h3>
+                      {tier.description && <p style={{ fontSize: '0.95rem', color: 'var(--color-dark-soft)' }}>{tier.description}</p>}
+                    </div>
+
+                    <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      {tier.duration && (
+                        <div>
+                          <strong>Duration: </strong> {tier.duration}
+                        </div>
+                      )}
+                      {tier.time && (
+                        <div>
+                          <strong>Time: </strong> {tier.time}
+                        </div>
+                      )}
+                      <div style={{ padding: '1rem', background: 'var(--color-bg)', borderRadius: '8px' }}>
+                        <div style={{ marginBottom: '0.5rem' }}>
+                          <strong>Batch Price: </strong> 
+                          <span style={{ textDecoration: 'line-through', color: 'var(--color-dark-soft)', marginRight: '0.5rem' }}>{tier.batchOriginal}</span> 
+                          <span style={{ color: 'var(--color-orange)', fontWeight: 'bold' }}>Rs. 1199/-</span> 
+                          <span> (Inclusive of all Taxes)</span>
+                        </div>
+                        <div>
+                          <strong>Premium Services / One-On-One Training: </strong> 
+                          <span style={{ textDecoration: 'line-through', color: 'var(--color-dark-soft)', marginRight: '0.5rem' }}>{tier.premiumOriginal}</span> 
+                          <span style={{ color: 'var(--color-orange)', fontWeight: 'bold' }}>Rs. 1199/-</span> 
+                          <span> (Inclusive of all Taxes)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="price-card-actions" style={{ marginTop: '1.5rem' }}>
+                      <Link className="btn-primary" to="/contact">
+                        {site.common.sendEnquiry}
+                        <span className="cta-arrow" aria-hidden="true">→</span>
+                      </Link>
+                      <a href="https://wa.me/919523379924" target="_blank" rel="noreferrer" className="btn-secondary whatsapp-btn">
+                        WhatsApp Enquiry
+                      </a>
+                    </div>
                   </div>
-                  <div className="single-price-display">
-                    <span className="price-old">{course.launchOffer.original}</span>
-                    <span className="price-new">{course.launchOffer.offer}</span>
-                  </div>
-                </div>
-
-                <div className="lifetime-line">
-                  <span className="sparkle-icon">✨</span>
-                  <span>Optional Lifetime Validity Add-on: <strong>{course.lifetime.price}</strong></span>
-                </div>
-
-                <ul className="price-inclusions-grid">
-                  <li><span className="inc-check">✓</span> Comprehensive guided program</li>
-                  <li><span className="inc-check">✓</span> 100% money back refund promise (if no effect after process)</li>
-                  <li><span className="inc-check">✓</span> Live interactive training & dedicated mentor support</li>
-                  <li><span className="inc-check">✓</span> Inclusive of all taxes & study materials</li>
-                </ul>
-
-                <div className="price-card-actions">
-                  <Link className="btn-primary" to="/contact">
-                    {site.common.sendEnquiry}
-                    <span className="cta-arrow" aria-hidden="true">→</span>
-                  </Link>
-                  <a href="https://wa.me/919931552944" target="_blank" rel="noreferrer" className="btn-secondary whatsapp-btn">
-                    WhatsApp Enquiry
-                  </a>
-                </div>
+                ))}
               </div>
             </div>
 

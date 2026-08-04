@@ -34,23 +34,23 @@ export const site = {
   contact: {
     heading: 'Send us an enquiry',
     intro: 'Fill in the details below and our expert will get in touch. We only collect enquiries here — no payments on this website.',
-    phone: '+91 99315 52944',
-    email: 'admin.nshub@gmail.com',
-    programs: ['Brain Yog', 'M Power', 'Both Programs'],
+    phone: '+91 95233 79924',
+    email: 'hello@neurospark.in',
+    programs: ['RecallX', 'PowerXB', 'Both Programs'],
     successTitle: 'Enquiry ready',
-    successBody: 'Your enquiry will open in WhatsApp for a quick follow-up.',
+    successBody: 'Your enquiry is ready to send via Email.',
   },
   home: {
     eyebrow: "India's 1st event of its kind",
     brandLine: 'NeuroSpark Hub',
     titleLead: 'Give Your Brain',
     titleAccent: 'Superpower',
-    description: 'Practical Brain Yog and Memory Power training for sharper focus, stronger memory, and real confidence.',
+    description: 'Practical RecallX and PowerXB training for sharper focus, stronger memory, and real confidence.',
     ctas: ['Book Consultation', 'Explore Courses'],
     marqueeTop: [
       "India's 1st Event",
-      'Brain Yog',
-      'M Power',
+      'RecallX',
+      'PowerXB',
       'Focus',
       'Memory',
       '100% Refund',
@@ -61,15 +61,15 @@ export const site = {
     coursesIntro: 'Open a course for full details, then send an enquiry.',
     courses: [
       {
-        slug: 'brain-yog',
-        name: 'Brain Yog',
+        slug: 'recallx',
+        name: 'RecallX',
         blurb: 'Movement-based training for focus, calm, and coordination.',
         original: '₹6,999',
         offer: '₹1,199',
       },
       {
-        slug: 'm-power',
-        name: 'M Power',
+        slug: 'powerxb',
+        name: 'PowerXB',
         blurb: 'Memory techniques using imagination and association.',
         original: '₹4,999',
         offer: '₹1,199',
@@ -84,7 +84,7 @@ export const site = {
     faqs: [
       {
         question: 'What courses do you offer?',
-        answer: 'Brain Yog for focus and brain coordination, and M Power for memory techniques.',
+        answer: 'RecallX for focus and brain coordination, and PowerXB for memory techniques.',
         open: true,
       },
       {
@@ -100,7 +100,7 @@ export const site = {
   about: {
     heading: 'About NeuroSpark',
     intro:
-      'NeuroSpark Hub brings Brain Yog and Memory Power into one clear learning space — practical sessions, supportive guidance, and outcomes you can feel.',
+      'NeuroSpark Hub brings RecallX and PowerXB into one clear learning space — practical sessions, supportive guidance, and outcomes you can feel.',
     mission:
       'We focus on better recall, stronger focus, improved confidence, and calmer learning habits.',
     points: [
@@ -114,40 +114,30 @@ export const site = {
     teamHeading: 'People building stronger minds',
     team: [
       {
-        name: 'Program Director',
-        role: 'Founder Lead',
-        bio: 'Shapes the NeuroSpark learning journey and keeps every session practical and clear.',
-        initials: 'PD',
-      },
-      {
-        name: 'Brain Yog Mentor',
-        role: 'Focus & Coordination',
+        name: 'Harsha',
+        role: 'Master Trainer',
         bio: 'Guides movement-based brain training for attention, calm, and left–right brain balance.',
-        initials: 'BY',
+        initials: 'H',
+        image: '/Harsha-master-trainer.jpeg'
       },
       {
-        name: 'Memory Coach',
-        role: 'M Power Systems',
-        bio: 'Teaches imagination and association techniques for stronger recall and creativity.',
-        initials: 'MC',
-      },
-      {
-        name: 'Success Partner',
-        role: 'Family Support',
-        bio: 'Helps families with onboarding, progress check-ins, and clear next steps after enquiry.',
-        initials: 'SP',
-      },
+        name: 'Kumari Pooja Singh',
+        role: 'Founder Lead & Trainer',
+        bio: 'Shapes the NeuroSpark learning journey and keeps every session practical and clear.',
+        initials: 'KP',
+        image: '/kumari-pooja-singh-trainer.jpeg'
+      }
     ],
   },
 };
 
 export const courses = {
-  'brain-yog': {
-    slug: 'brain-yog',
-    name: 'Brain Yog',
+  'recallx': {
+    slug: 'recallx',
+    name: 'RecallX',
     tagline: 'Enhance brain capabilities through movement and sensory practice',
     overview: [
-      'Brain Yog exercises are designed to enhance brain capabilities. The program stimulates brain activities through basic tasks and actions that need to be performed.',
+      'RecallX exercises are designed to enhance brain capabilities. The program stimulates brain activities through basic tasks and actions that need to be performed.',
       'These exercises contain simple movements which help in overall body coordination along with the sense organs. It helps train both Left and Right brain characteristics, maximizing the right brain window.',
     ],
     helpsWith: [
@@ -171,7 +161,8 @@ export const courses = {
     meta: [
       { label: 'Tenure', value: '45 days' },
       { label: 'Duration', value: '30 mins' },
-      { label: 'Batch size', value: '15 participants' },
+      { label: 'Age', value: '6+ (For Children and Adults)' },
+      { label: 'Max Participants', value: '15 Participants Per Batch' },
     ],
     launchOffer: {
       original: '₹6,999',
@@ -185,22 +176,15 @@ export const courses = {
     tiers: [
       {
         name: 'Batch Training',
-        original: '₹6,999',
-        offer: '₹1,199',
+        batchOriginal: 'Rs. 6999/-',
+        premiumOriginal: 'Rs. 16999/-',
         detail: 'Inclusive of all taxes',
-      },
-      {
-        name: 'Premium / One-On-One',
-        original: '₹16,999',
-        offer: '₹1,199',
-        detail: 'Launch pathway after consultation',
-        note: 'Standard premium listed at ₹16,999 — ask us about current one-on-one options after your enquiry.',
       },
     ],
   },
-  'm-power': {
-    slug: 'm-power',
-    name: 'M Power',
+  'powerxb': {
+    slug: 'powerxb',
+    name: 'PowerXB',
     tagline: 'Memorise perfectly with imagination, association, and secret coding',
     overview: [
       'A program based on the law of imagination and the law of association. It includes various memory techniques in the form of a secret coding system which enables one to memorise perfectly, whatever one wishes to remember.',
@@ -240,27 +224,27 @@ export const courses = {
     tiers: [
       {
         name: 'M-Power Basic',
-        description: 'Learn the technique of memorizing short, sequential or random things',
+        description: 'Learn the Technique of memorizing short, sequential or random things',
         duration: '3 Weeks',
         time: '30 minutes',
-        batchOriginal: '₹4,999',
-        premiumOriginal: '₹12,999',
+        batchOriginal: 'Rs. 4999/-',
+        premiumOriginal: 'Rs. 12999/-',
       },
       {
         name: 'M-Power Advance',
-        description: 'Learn the technique of memorizing anything in length',
+        description: 'Learn the Technique of memorizing anything in length',
         duration: '3 Weeks',
         time: '30 minutes',
-        batchOriginal: '₹6,999',
-        premiumOriginal: '₹15,999',
+        batchOriginal: 'Rs. 6999/-',
+        premiumOriginal: 'Rs. 15999/-',
       },
       {
         name: 'M-Power Pro',
-        description: 'Learn the technique of memorizing anything to everything',
+        description: 'Learn the technique of Memorizing Anything to everything',
         duration: '4 Weeks',
         time: '30 minutes',
-        batchOriginal: '₹8,999',
-        premiumOriginal: '₹18,999',
+        batchOriginal: 'Rs. 8999/-',
+        premiumOriginal: 'Rs. 18999/-',
       },
     ],
   },

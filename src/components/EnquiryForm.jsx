@@ -17,9 +17,9 @@ function EnquiryForm({ defaultProgram = '', compact = false }) {
       `Message: ${formData.get('message') || ''}`,
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/919931552944?text=${encodeURIComponent(message)}`;
+    const mailtoUrl = `mailto:hello@neurospark.in?subject=${encodeURIComponent('New Course Enquiry')}&body=${encodeURIComponent(message)}`;
     setStatus('sent');
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -64,13 +64,13 @@ function EnquiryForm({ defaultProgram = '', compact = false }) {
 
       <div className="form-actions full-width">
         <button className="btn-primary" type="submit">
-          {copy.whatsappNow}
+          {copy.submitEnquiry}
           <span className="cta-arrow" aria-hidden="true">
             →
           </span>
         </button>
       </div>
-      <p className="form-note full-width">{copy.formNote}</p>
+      <p className="form-note full-width">This site collects enquiries only — no online payments. Your message opens in Email.</p>
       {status === 'sent' ? (
         <p className="form-success full-width">
           {site.contact.successTitle}: {site.contact.successBody}
