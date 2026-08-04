@@ -60,7 +60,7 @@ function SiteLayout({ children }) {
       <header className={`site-header floating light-nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="header-inner">
           <Link className="brand" to="/" aria-label="NeuroSpark home">
-            <img src="/NSH_logo.png" alt="" className="brand-logo" />
+            <img src="/NSH_logo-bg-removed.png" alt="" className="brand-logo" />
             <span className="brand-name">NeuroSpark</span>
           </Link>
 
